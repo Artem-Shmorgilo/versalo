@@ -12,6 +12,7 @@ import "../styles/global.css";
 
 const title = "Versalo | Shopify Store Translation";
 const headline = "Sell in 30 languages by Friday";
+const siteName = "Versalo";
 const description =
   "Translate your Shopify storefront into 30 languages in one click. Versalo Starter is $19/month.";
 const canonical = new URL("/", Astro.site);
@@ -43,10 +44,12 @@ const benefits = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f8f6f0" />
+    <meta name="google-site-verification" content="a4qXtkpgUB25VUXR-7_3rb_0cmZB2-K9USAmwHqaCYE" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical.href} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={headline} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
