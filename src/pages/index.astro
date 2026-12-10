@@ -1,0 +1,238 @@
+---
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Globe2,
+  Languages,
+  MousePointer2,
+  ShoppingBag,
+} from "lucide-astro";
+import StorefrontPreview from "../components/StorefrontPreview.astro";
+import "../styles/global.css";
+
+const title = "Versalo | Shopify Store Translation";
+const headline = "Sell in 30 languages by Friday";
+const description =
+  "Translate your Shopify storefront into 30 languages in one click. Versalo Starter is $19/month.";
+const canonical = new URL("/", Astro.site);
+const socialImage = new URL("/social-card.jpg", canonical);
+
+const benefits = [
+  {
+    icon: MousePointer2,
+    title: "Start with one click",
+    copy: "Translate your storefront without copying text from page to page.",
+  },
+  {
+    icon: Globe2,
+    title: "Offer 30 languages",
+    copy: "Let shoppers browse your store in a language they use.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Go all the way to checkout",
+    copy: "Keep the shopping journey in one language, from product pages and menus to checkout.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={headline} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Versalo storefront translation preview with the same stoneware mug in English and French."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="shell site-bar">
+        <a class="wordmark" href="/">
+          <span class="brand-mark"
+            ><Languages size={21} stroke-width={1.8} aria-hidden="true" /></span
+          >
+          Versalo
+        </a>
+        <nav aria-label="Main navigation">
+          <a class="nav-link" href="#pricing"
+            >Pricing <ArrowDownRight size={15} aria-hidden="true" /></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="shell hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span> For Shopify store owners
+          </p>
+          <h1 id="headline">
+            <span>Sell in</span>
+            <span><em>30 languages</em></span>
+            <span>by Friday</span>
+          </h1>
+          <p class="hero-description">
+            Translate your Shopify storefront in one click, from product
+            listings and collections to menus and checkout.
+          </p>
+          <div class="hero-action">
+            <a class="button" href="#signup"
+              >Sign up for Starter <ArrowRight
+                size={18}
+                aria-hidden="true"
+              /></a
+            >
+            <span class="hero-price"><strong>$19</strong>/month</span>
+          </div>
+        </div>
+        <StorefrontPreview />
+      </section>
+
+      <section class="benefits" aria-label="Versalo benefits">
+        <ul class="shell benefits-grid">
+          {
+            benefits.map(({ icon: Icon, title, copy }) => (
+              <li>
+                <div class="benefit-icon">
+                  <Icon size={22} stroke-width={1.7} aria-hidden="true" />
+                </div>
+                <h2>{title}</h2>
+                <p>{copy}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section
+        class="shell pricing"
+        id="pricing"
+        aria-labelledby="pricing-title"
+      >
+        <div class="pricing-card">
+          <h2 id="pricing-title">Starter</h2>
+          <p class="plan-price"><strong>$19</strong><span>/ month</span></p>
+          <p class="plan-copy">
+            One click translates your Shopify storefront into 30 languages.
+          </p>
+        </div>
+        <div class="signup-card" id="signup" tabindex="-1">
+          <h2>Sign up for Starter</h2>
+          <form id="starter-form" method="post" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-describedby="name-error"
+              />
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="email-error"
+              />
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <button class="button" type="submit"
+              >Sign up for Starter <ArrowRight
+                size={18}
+                aria-hidden="true"
+              /></button
+            >
+            <p class="form-status" role="status"></p>
+          </form>
+          <noscript>Enable JavaScript to use the demo signup form.</noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-bar">
+        <a class="wordmark" href="#top"
+          ><span class="brand-mark"
+            ><Languages size={19} stroke-width={1.8} aria-hidden="true" /></span
+          >Versalo</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  import isEmail from "validator/es/lib/isEmail";
+
+  declare global {
+    interface Window {
+      dataLayer: unknown[];
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>("#starter-form")!;
+  const name = form.querySelector<HTMLInputElement>("#name")!;
+  const email = form.querySelector<HTMLInputElement>("#email")!;
+  const status = form.querySelector<HTMLElement>(".form-status")!;
+
+  function showError(input: HTMLInputElement, message: string) {
+    const error = document.getElementById(`${input.id}-error`)!;
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+
+  const nameError = () => (name.value.trim() ? "" : "Enter your name.");
+  const emailError = () =>
+    isEmail(email.value.trim()) ? "" : "Enter a valid email address.";
+
+  for (const [input, getError] of [
+    [name, nameError],
+    [email, emailError],
+  ] as const) {
+    input.addEventListener("input", () => {
+      if (input.hasAttribute("aria-invalid")) showError(input, getError());
+      status.textContent = "";
+    });
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const invalidName = nameError();
+    const invalidEmail = emailError();
+    showError(name, invalidName);
+    showError(email, invalidEmail);
+
+    if (invalidName || invalidEmail) {
+      status.textContent = "";
+      (invalidName ? name : email).focus();
+      return;
+    }
+
+    window.dataLayer ??= [];
+    window.dataLayer.push({ event: "generate_lead", plan: "starter" });
+    form.reset();
+    status.textContent = "Signup complete.";
+  });
+</script>

@@ -1,0 +1,58 @@
+---
+import { ArrowRight, Languages, ShoppingBag } from "lucide-astro";
+
+const storefronts = [
+  {
+    lang: "en",
+    language: "English",
+    product: "Stoneware mug",
+    cart: "Add to cart",
+  },
+  {
+    lang: "fr",
+    language: "Français",
+    product: "Tasse en grès",
+    cart: "Ajouter au panier",
+  },
+];
+---
+
+<figure class="preview">
+  <div class="preview-stage">
+    <div class="preview-heading">
+      <Languages size={17} aria-hidden="true" /> Storefront translation
+    </div>
+    <div class="storefronts">
+      {
+        storefronts.map(({ lang, language, product, cart }, index) => (
+          <div class="storefront" lang={lang}>
+            <div
+              class:list={[
+                "storefront-bar",
+                index === 1 && "storefront-bar-translated",
+              ]}
+            >
+              <span>{language}</span>
+              <ShoppingBag size={13} aria-hidden="true" />
+            </div>
+            <img
+              src="/stoneware.webp"
+              width="640"
+              height="426"
+              alt=""
+              decoding="async"
+            />
+            <div class="storefront-detail">
+              <p>{product}</p>
+              <span class="mock-cart">{cart}</span>
+            </div>
+          </div>
+        ))
+      }
+      <span class="preview-arrow" aria-hidden="true"
+        ><ArrowRight size={17} /></span
+      >
+    </div>
+  </div>
+  <figcaption>Illustrative storefront preview</figcaption>
+</figure>
